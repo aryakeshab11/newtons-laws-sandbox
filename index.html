@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Newton's Laws Interactive Physics Lab & AI Tutor</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="brand">
+            <div class="logo-icon"><i class="fa-solid fa-atom"></i></div>
+            <div>
+                <h1>Newton's Laws Interactive Physics Lab & AI Tutor</h1>
+                <p class="subtitle">Multi-Modal AI Explainer | 1,000 Engineering Questions Hub</p>
+            </div>
+        </div>
+        <div class="header-badges">
+            <span class="badge ai-badge"><i class="fa-solid fa-robot"></i> AI Physics Co-Pilot & Sandbox</span>
+            <span class="badge user-badge"><i class="fa-solid fa-graduation-cap"></i> Grade 11 Engineering | Alex Chen</span>
+        </div>
+    </header>
+
+    <div class="breadcrumb">
+        <span>1,000 Engineering Questions Hub</span> <i class="fa-solid fa-chevron-right"></i> 
+        <strong>Question #142: Motion & Force on a Rough Surface (Newton's 1st & 2nd Laws)</strong>
+    </div>
+
+    <main class="dashboard-grid">
+        <!-- Left: AI Socratic Tutor -->
+        <section class="panel ai-tutor-panel">
+            <div class="panel-header">
+                <h2><i class="fa-solid fa-comments"></i> AI Socratic Tutor</h2>
+            </div>
+            <div class="chat-container" id="chat-messages">
+                <div class="message ai-message">
+                    <div class="avatar"><i class="fa-solid fa-robot"></i></div>
+                    <div class="msg-bubble">
+                        Let's test your intuition! If a 50 kg crate rests on a rough surface and you push it with 100 N of horizontal force, why doesn't it accelerate if static friction is up to 120 N?
+                    </div>
+                </div>
+            </div>
+            <div class="quick-prompts">
+                <button class="chip-btn" onclick="sendQuickPrompt('Simulate 200 N push')">🧪 Simulate 200 N push</button>
+                <button class="chip-btn" onclick="sendQuickPrompt('Double the mass (100 kg)')">⚖️ Double mass (100 kg)</button>
+                <button class="chip-btn" onclick="sendQuickPrompt('Show F_net formula')">📈 Show F_net formula</button>
+                <button class="chip-btn" onclick="sendQuickPrompt('What about Newton\'s 3rd Law?')">❓ Newton's 3rd Law?</button>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="user-input" placeholder="Type your answer or ask why here..." onkeydown="handleInputKey(event)">
+                <button id="send-btn" onclick="sendMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </section>
+
+        <!-- Right: Interactive Physics Simulator -->
+        <section class="panel simulator-panel">
+            <div class="panel-header">
+                <h2><i class="fa-solid fa-gamepad"></i> Interactive Physics Simulator</h2>
+                <div class="law-tabs">
+                    <button class="tab active" id="tab-1st">1st Law: Equilibrium</button>
+                    <button class="tab" id="tab-2nd">2nd Law: F = ma</button>
+                    <button class="tab" id="tab-3rd">3rd Law: Action/Reaction</button>
+                </div>
+            </div>
+
+            <div class="canvas-container">
+                <canvas id="physics-canvas"></canvas>
+                
+                <div class="telemetry-box">
+                    <div class="telemetry-row"><span>Mass:</span> <strong id="val-mass-display">50 kg</strong></div>
+                    <div class="telemetry-row"><span>Applied Force:</span> <strong id="val-force-display">100 N</strong></div>
+                    <div class="telemetry-row"><span>Max Static Friction:</span> <strong id="val-max-fric-display">120 N</strong></div>
+                    <div class="telemetry-row highlight-net"><span>Net Force:</span> <strong id="val-fnet-display">F_net = 0 N</strong></div>
+                    <div class="telemetry-row highlight-acc"><span>Acceleration:</span> <strong id="val-acc-display">a = 0.0 m/s²</strong></div>
+                </div>
+            </div>
+
+            <!-- Sliders -->
+            <div class="controls-container">
+                <div class="control-group">
+                    <label>Mass (kg): <span id="lbl-mass">50</span> kg</label>
+                    <input type="range" id="slider-mass" min="10" max="150" value="50">
+                </div>
+                <div class="control-group">
+                    <label>Applied Force (N): <span id="lbl-force">100</span> N</label>
+                    <input type="range" id="slider-force" min="0" max="250" value="100">
+                </div>
+                <div class="control-group">
+                    <label>Friction Coefficient (μ_s): <span id="lbl-friction">0.24</span></label>
+                    <input type="range" id="slider-friction" min="0" max="0.6" step="0.01" value="0.24">
+                </div>
+                <div class="force-comparison">
+                    <div class="comparison-bar">
+                        <div class="bar-fill push-bar" id="push-bar-width"></div>
+                        <div class="bar-fill fric-bar" id="fric-bar-width"></div>
+                    </div>
+                    <div class="comparison-labels">
+                        <span id="cmp-status">F_push < F_friction_max | Stationary</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom: Dynamic Multi-Modal Insights -->
+        <section class="panel bottom-card">
+            <h3><i class="fa-solid fa-vector-square"></i> Free-Body Diagram</h3>
+            <div class="fbd-box">
+                <div class="fbd-diagram">
+                    <div class="fbd-arrow up">↑ F_N</div>
+                    <div class="fbd-arrow left">← F_f</div>
+                    <div class="fbd-center-box">m</div>
+                    <div class="fbd-arrow right">F_push →</div>
+                    <div class="fbd-arrow down">↓ F_g</div>
+                </div>
+                <div class="fbd-math">
+                    <div>∑F_x = F_push - F_friction = <span id="fbd-fx">0</span> N</div>
+                    <div>∑F_y = F_N - F_g = 0 N</div>
+                    <div class="law-verdict" id="fbd-verdict">Newton's 1st Law: Object remains at rest</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel bottom-card">
+            <h3><i class="fa-solid fa-chart-line"></i> Force vs Acceleration</h3>
+            <div class="graph-wrapper">
+                <canvas id="graph-canvas"></canvas>
+            </div>
+        </section>
+
+        <section class="panel bottom-card">
+            <h3><i class="fa-solid fa-shield-halved"></i> AI Misconception Diagnostic</h3>
+            <div class="diagnostic-box">
+                <div class="diagnostic-score">
+                    <span class="score-label">Conceptual Mastery:</span>
+                    <strong class="score-num">92%</strong>
+                </div>
+                <div class="pitfall-alert alert-good" id="pitfall-box">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <div>
+                        <strong>Key Concept Verified:</strong>
+                        <p id="pitfall-text">Student correctly identified that static friction matches applied force up to its maximum threshold, preventing instantaneous motion.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel bottom-card">
+            <h3><i class="fa-solid fa-share-nodes"></i> Peer Learning & Share</h3>
+            <div class="share-box">
+                <button class="share-action-btn" onclick="generateChallenge()"><i class="fa-solid fa-trophy"></i> Create Challenge: "Can you accelerate at 1.5 m/s²?"</button>
+                <button class="share-action-btn secondary" onclick="shareExplainer()"><i class="fa-solid fa-paper-plane"></i> Share Interactive Explainer to Peer Forum</button>
+                <div class="social-activity">
+                    <i class="fa-solid fa-users"></i> <span>14 classmates discussed this concept today</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
