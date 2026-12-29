@@ -187,64 +187,6 @@ function renderLawOverlay(canvas, ctx) {
     ctx.restore();
 }
 
-function injectLawSwitcherUI(canvas) {
-    const parent = canvas.parentElement;
-    if (!parent || document.getElementById('law-mode-bar')) return;
-
-    if (getComputedStyle(parent).position === 'static') {
-        parent.style.position = 'relative';
-    }
-
-    const bar = document.createElement('div');
-    bar.id = 'law-mode-bar';
-    bar.style.cssText = `
-        position: absolute;
-        top: 12px;
-        right: 12px;
-        display: flex;
-        gap: 6px;
-        background: rgba(15, 23, 42, 0.85);
-        padding: 5px;
-        border-radius: 8px;
-        border: 1px solid #334155;
-        z-index: 10;
-    `;
-
-    const modes = [
-        { id: '1st', label: '1st Law: Inertia' },
-        { id: '2nd', label: '2nd Law: F = ma' },
-        { id: '3rd', label: '3rd Law: Pairs' }
-    ];
-
-    modes.forEach((m) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.textContent = m.label;
-        btn.dataset.law = m.id;
-        btn.style.cssText = `
-            padding: 5px 10px;
-            font-size: 11px;
-            font-weight: 600;
-            border-radius: 6px;
-            border: 1px solid transparent;
-            cursor: pointer;
-            background: ${lawState.mode === m.id ? '#0284c7' : 'transparent'};
-            color: #f8fafc;
-        `;
-
-        btn.addEventListener('click', () => {
-            lawState.mode = m.id;
-            bar.querySelectorAll('button').forEach((b) => {
-                b.style.background = b.dataset.law === m.id ? '#0284c7' : 'transparent';
-            });
-        });
-
-        bar.appendChild(btn);
-    });
-
-    parent.appendChild(bar);
-}
-
 function initLawVisualizer() {
     const canvas = document.getElementById('physics-canvas');
     if (!canvas) return;
