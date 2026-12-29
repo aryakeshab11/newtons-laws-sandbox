@@ -1,0 +1,31 @@
+{
+  "name": "newtons-laws-sandbox",
+  "version": "1.0.0",
+  "description": "Interactive Newton's Laws Physics Lab & Socratic AI Tutor built for The University of Tulsa Engineering Mechanics curriculum.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "physics-simulation",
+    "newtons-laws",
+    "engineering-mechanics",
+    "statics",
+    "dynamics",
+    "gemini-ai",
+    "socratic-tutor",
+    "university-of-tulsa"
+  ],
+  "author": "Keshab Acharya",
+  "license": "MIT",
+  "dependencies": {
+    "@google/generative-ai": "^3.12.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
