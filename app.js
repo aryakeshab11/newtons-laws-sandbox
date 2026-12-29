@@ -1,3 +1,6 @@
+
+import { SCENARIO_PRESETS } from './scenarios.js';
+
 // --- STATE MANAGEMENT ---
 const state = {
     mass: 50,           // kg
