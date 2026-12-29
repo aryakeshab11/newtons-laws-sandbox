@@ -309,6 +309,39 @@ sliderFriction.addEventListener('input', (e) => {
     updatePhysics();
 });
 
+function applyScenarioPreset(key) {
+    const preset = SCENARIO_PRESETS[key];
+    if (!preset) return;
+
+    state.mass = preset.mass;
+    state.appliedForce = preset.appliedForce;
+    state.mu_s = preset.mu_s;
+    state.mu_k = preset.mu_s * 0.82;
+    state.isMoving = false;
+    state.velocity = 0;
+
+    sliderMass.value = preset.mass;
+    sliderForce.value = preset.appliedForce;
+    sliderFriction.value = preset.mu_s;
+
+    const noteEl = document.getElementById('preset-career-note');
+    if (noteEl) noteEl.textContent = preset.careerNote;
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.preset === key);
+    });
+
+    if (typeof appendMessage === 'function') {
+        appendMessage('ai', `[${preset.label}] ${preset.prompt}`);
+    }
+    updatePhysics();
+}
+
+document.querySelectorAll('.preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => applyScenarioPreset(btn.dataset.preset));
+});
+
+applyScenarioPreset('construction');
 // --- CHAT INTERACTION & SOCRATIC LOGIC ---
 const chatMessages = document.getElementById('chat-messages');
 const userInput = document.getElementById('user-input');
