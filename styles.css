@@ -184,6 +184,18 @@ body {
 .canvas-container { position: relative; flex: 1; background: #0b1120; border-radius: 8px; overflow: hidden; }
 canvas#physics-canvas { width: 100%; height: 100%; display: block; }
 
+.preset-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.preset-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--panel-border);
+    color: var(--text-light);
+    font-size: 0.72rem;
+    padding: 5px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.preset-btn.active { background: var(--accent-teal); color: var(--bg-dark); font-weight: 700; }
+.preset-career-note { font-size: 0.75rem; color: var(--accent-blue); margin-bottom: 8px; }
 .telemetry-box {
     position: absolute;
     top: 12px;

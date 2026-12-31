@@ -18,7 +18,7 @@
         </div>
         <div class="header-badges">
             <span class="badge ai-badge"><i class="fa-solid fa-robot"></i> AI Physics Co-Pilot & Sandbox</span>
-            <span class="badge user-badge"><i class="fa-solid fa-graduation-cap"></i> Grade 11 Engineering | Alex Chen</span>
+            <span class="badge user-badge"><i class="fa-solid fa-graduation-cap"></i> The University of Tulsa | Engineering Mechanics</span>
         </div>
     </header>
 
@@ -63,6 +63,17 @@
                     <button class="tab" id="tab-3rd">3rd Law: Action/Reaction</button>
                 </div>
             </div>
+            
+            <div class="preset-bar" id="scenario-presets">
+               <button class="preset-btn active" data-preset="construction">Construction</button>
+               <button class="preset-btn" data-preset="transportation">Transportation</button>
+               <button class="preset-btn" data-preset="tools">Tools & Motors</button>
+               <button class="preset-btn" data-preset="robotics">Robotics</button>
+               <button class="preset-btn" data-preset="renewables">Renewables</button>
+               <button class="preset-btn" data-preset="biomechanics">Biomechanics</button>
+            </div>
+            <p class="preset-career-note" id="preset-career-note"></p>
+            
 
             <div class="canvas-container">
                 <canvas id="physics-canvas"></canvas>
@@ -156,7 +167,21 @@
             </div>
         </section>
     </main>
+<<<<<<< HEAD
     <script src="ai-tutor.js"></script>
     <script src="app.js"></script>
+=======
+    <script src="./ai-tutor.js"></script>
+    <script type="module" src="./app.js"></script>
+    <script type="module" src="./tutor-bridge.js"></script>
+    <script type="module" src="./law-mode-visualizer.js"></script>
+    <script type="module" src="./misconception-tracker.js"></script>
+    <script type="module" src="./challenge-share-engine.js"></script>
+    <script type="module" src="./bias-audit.js"></script>
+    <script type="module" src="./scenario-media-drawer.js"></script>
+    <script type="module" src="./question-bank.js"></script>
+    <script type="module" src="./mentor-session-report.js"></script>
+    <script type="module" src="./incline-ramp-engine.js"></script>
+>>>>>>> 0be222e28e956b0a8cac9331a337f3e5cacc6d19
 </body>
 </html>
