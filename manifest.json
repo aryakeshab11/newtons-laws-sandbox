@@ -1,0 +1,9 @@
+{
+  "name": "Newton's Laws Sandbox & Nepali AI Tutor",
+  "short_name": "Physics Tutor",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "description": "Interactive engineering physics lab with bilingual English/Nepali Socratic AI voice tutoring."
+}
