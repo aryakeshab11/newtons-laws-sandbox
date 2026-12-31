@@ -1,10 +1,10 @@
 // voice-tutor-routes.js
 import { Router } from 'express';
-
+import { tutorRateLimiter,  logTokenUsage } from './rate-limit-and-usage.js';
 export function createVoiceTutorRouter({ genAI, model = 'gemini-2.5-flash' }) {
   const router = Router();
 
-  router.post('/voice', async (req, res) => {
+  router.post('/voice', tutorRateLimiter, async (req, res) => {
     try {
       const {
         message,
@@ -50,6 +50,12 @@ Mass: ${physicsState.mass ?? 0} kg | Force: ${physicsState.appliedForce ?? 0} N 
           { role: 'user', parts: [{ text: message }] }
         ],
         config: { systemInstruction }
+      });
+      logTokenUsage({
+        route: '/api/tutor/voice',
+        language,
+        model,
+        usageMetadata: textResponse.usageMetadata
       });
 
       const replyText = textResponse.text?.trim() || '';
