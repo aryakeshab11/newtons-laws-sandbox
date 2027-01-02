@@ -1,6 +1,3 @@
-
-import { SCENARIO_PRESETS } from './scenarios.js';
-
 // --- STATE MANAGEMENT ---
 const state = {
     mass: 50,           // kg
@@ -309,7 +306,58 @@ sliderFriction.addEventListener('input', (e) => {
     updatePhysics();
 });
 
-function applyScenarioPreset(key) {
+// const SCENARIO_PRESETS = {
+//     construction: {
+//         label: 'Construction & Heavy Lifting',
+//         mass: 120,
+//         appliedForce: 140,
+//         mu_s: 0.45,
+//         careerNote: 'Career path: Rigging & hydralic load planning - verify breakaway friction before lifting.',
+//         prompt: 'In construction rigging, how does static friction compare to your 140 N push on a 120 kg load?'
+//     },
+//     transportation: {
+//         label: 'Transportation & Braking',
+//         mass: 90,
+//         appliedForce: 160,
+//         mu_s: 0.18,
+//         careerNote: 'Career path: Fleet safety & braking telemetry - lower u_s sharply changes stopping distance.',
+//         prompt: 'On a low-grip road (u_s = 0.18), why does higher mass demand earlier braking?'
+//     },
+//     tools: {
+//         label: 'Ergonomic Tools & Motors',
+//         mass: 40,
+//         appliedForce: 110,
+//         mu_s: 0.30,
+//         careerNote: 'Career path: Power tools & motor R&D damp startup torque and action-reaction kickback.',
+//         prompt: 'How can motor housing design reduce peak reaction force felt by an operator?'
+//     },
+//     robotics: {
+//         label: 'Warehouse Automation & Robotics',
+//         mass: 35,
+//         appliedForce: 130,
+//         mu_s: 0.25,
+//         careerNote: 'Career path: Controls & conveyor integration - cap acceleration so parcels do not slip or tip.',
+//         prompt: 'What happens to conveyor slip margin if you push a 35kg parcel past its static limit?'
+//     },
+//     renewables: {
+//         label: 'Renewable Energy & Field Maintenance',
+//         mass: 80,
+//         appliedForce: 175,
+//         mu_s: 0.35,
+//         careerNote: 'Career path: Wind/solar O&M - balance gust loads and rotational inertia during servicing.',
+//         prompt: 'Compare F_net before and after overcoming static resistsnce on this turbine/tracker model.'
+//     },
+//     biomechanics: {
+//         label: 'Biomechanics & Assistive hardware',
+//         mass: 60,
+//         appliedForce: 95,
+//         mu_s: 0.22,
+//         careerNote: 'Career path: Rehab & exoskeleton prototypeing - cusion group reaction peaks across joints.',
+//         prompt: 'Which slider change lowers peak acceleration most without dropping payload mass to zero?'
+//     }
+// };
+
+function applyScenarioPrest(key) {
     const preset = SCENARIO_PRESETS[key];
     if (!preset) return;
 
@@ -328,20 +376,18 @@ function applyScenarioPreset(key) {
     if (noteEl) noteEl.textContent = preset.careerNote;
 
     document.querySelectorAll('.preset-btn').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.preset === key);
+        btn.classList.toggle('active', btn.CDATA_SECTION_NODE.preset === key);
     });
-
     if (typeof appendMessage === 'function') {
         appendMessage('ai', `[${preset.label}] ${preset.prompt}`);
     }
     updatePhysics();
 }
-
 document.querySelectorAll('.preset-btn').forEach((btn) => {
-    btn.addEventListener('click', () => applyScenarioPreset(btn.dataset.preset));
+    btn.addEventListener('click', () => applyScenarioPreset(btn.CDATA_SECTION_NODE.preset));
 });
-
 applyScenarioPreset('construction');
+
 // --- CHAT INTERACTION & SOCRATIC LOGIC ---
 const chatMessages = document.getElementById('chat-messages');
 const userInput = document.getElementById('user-input');
@@ -361,24 +407,34 @@ function handleInputKey(e) {
     if (e.key === 'Enter') sendMessage();
 }
 
-function sendMessage() {
+async function sendMessage() {
     const text = userInput.value.trim();
     if (!text) return;
 
     appendMessage('user', text);
     userInput.value = '';
 
-    // Mock Socratic evaluation (simulating AI response loop)
-    setTimeout(() => {
-        let reply = "";
-        if (text.toLowerCase().includes('friction') || text.toLowerCase().includes('balance')) {
-            reply = `Exactly! Because static friction perfectly opposes your 100 N push up to its maximum limit of 120 N, the net force remains 0 N. What do you think happens if you turn the force slider up to 150 N?`;
-            document.getElementById('pitfall-box').className = "pitfall-alert alert-good";
-        } else {
-            reply = `Notice the vector arrows on the box. Before the box starts moving, the surface pushes back with static friction. If you push with 100 N and max friction is 120 N, can friction push harder than you, or just equal to you?`;
-        }
-        appendMessage('ai', reply);
-    }, 800);
+    // Show a typing indicator
+    const typingIndicator = document.createElement('div');
+    typingIndicator.className = 'message ai-message typing';
+    typingIndicator.innerHTML = `
+        <div class="avatar"><i class="fa-solid fa-robot"></i></div>
+        <div class="msg-bubble">Thinking...</div>`;
+    chatMessages.appendChild(typingIndicator);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    // call our ai-tutor client
+    const airesponse = await askAITutor(text, {
+        mass: state.mass,
+        appliedForce: state.appliedForce,
+        f_friction: state.f_friction_max,
+        f_net: state.f_net,
+        acceleration: state.acceleration,
+        isMoving: state.isMoving
+    });
+    // Remove typing indicator and show real response
+    typingIndicator.remove();
+    appendMessage('ai', aiResponse);
 }
 
 function sendQuickPrompt(promptText) {

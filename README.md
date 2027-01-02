@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 Section 1: Methods & Strategy ("Why" and "How")
 
 The Problem: Thousands of heavy-text questions induce fatigue and harsh memorization.
@@ -33,7 +32,6 @@ Collaborative Discussion Boards:
 Showcasing solutions and simulated trials at community benchmarks or programmes.
 
 
-=======
 # Newton's Laws Interactive Physics Lab & AI Socratic Tutor
 
 An interactive, multi-modal engineering mechanics sandbox and Socratic AI tutoring platform designed for **The University of Tulsa** engineering curriculum (*PHYS 2053*, *ES 2013 Statics*, *ES 2023 Dynamics*, and applied mechanical/energy systems).
@@ -86,4 +84,3 @@ newtons-laws-sandbox/
 ├── scenario-media-drawer.js     # Collapsible engineering field clip & career brief drawer
 ├── challenge-share-engine.js    # Interactive lab goals & shareable URL query state
 └── mentor-session-report.js     # Printable HTML/PDF student & mentor lab report generator
->>>>>>> 0be222e28e956b0a8cac9331a337f3e5cacc6d19
